@@ -1,4 +1,5 @@
 import pandas as pd
+import psycopg
 
 from database.connection import get_connection
 from database.schema import init_schema
@@ -68,10 +69,12 @@ def load_data(df: pd.DataFrame) -> int:
         print("No valid rows to load.")
         return 0
 
-    # Al salir del bloque 'with', psycopg hace COMMIT automático si todo va bien (o ROLLBACK si hay error)
     with get_connection() as conn:
         init_schema(conn)
-        with conn.cursor() as cur:
-            cur.executemany(UPSERT_SQL, records)
+        return upsert_records(conn, records)
 
+
+def upsert_records(conn: psycopg.Connection, records: list[dict]) -> int:
+    with conn.cursor() as cur:
+        cur.executemany(UPSERT_SQL, records)
     return len(records)
