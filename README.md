@@ -43,7 +43,8 @@ PipelineETL/
 ├── database/                  # Database helpers
 │   ├── __init__.py
 │   ├── connection.py          # Connection using environment variables
-│   └── schema.py              # SQL for the energy_prices table and index
+│   └── schema.py              # SQL for the energy and user tables
+├── api/                       # FastAPI application and authentication helpers
 ├── docker-compose.yaml        # PostgreSQL 17 + pgAdmin
 ├── pyproject.toml             # Project metadata and dependencies (uv)
 ├── requirements.txt           # Same dependencies for pip users
@@ -153,6 +154,8 @@ df = run_pipeline(params)
 | `DB_NAME` | Python app | Database name |
 | `DB_USER` | Python app | Application role used by the pipeline |
 | `DB_PASSWORD` | Python app | Password for the application role |
+| `JWT_SECRET_KEY` | API | Secret used to sign access tokens; set a unique random value |
+| `JWT_EXPIRE_MINUTES` | API | Access-token lifetime in minutes |
 
 The API URL, geographic defaults, timeout, and price unit live in `energy_etl/config.py`.
 
@@ -274,7 +277,8 @@ PipelineETL/
 ├── database/                  # Utilidades de base de datos
 │   ├── __init__.py
 │   ├── connection.py          # Conexión usando variables de entorno
-│   └── schema.py              # SQL de la tabla energy_prices y su índice
+│   └── schema.py              # SQL de las tablas de energía y usuarios
+├── api/                       # Aplicación FastAPI y utilidades de autenticación
 ├── docker-compose.yaml        # PostgreSQL 17 + pgAdmin
 ├── pyproject.toml             # Metadatos y dependencias del proyecto (uv)
 ├── requirements.txt           # Las mismas dependencias para usuarios de pip
@@ -384,6 +388,8 @@ df = run_pipeline(params)
 | `DB_NAME` | Aplicación Python | Nombre de la base de datos |
 | `DB_USER` | Aplicación Python | Rol de aplicación usado por el pipeline |
 | `DB_PASSWORD` | Aplicación Python | Contraseña del rol de aplicación |
+| `JWT_SECRET_KEY` | API | Secreto para firmar tokens; usa un valor aleatorio único |
+| `JWT_EXPIRE_MINUTES` | API | Duración del token de acceso en minutos |
 
 La URL de la API, los valores geográficos por defecto, el timeout y la unidad de precio están en `energy_etl/config.py`.
 

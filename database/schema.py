@@ -32,9 +32,18 @@ CREATE TABLE IF NOT EXISTS etl_runs (
 );
 """
 
+CREATE_TABLE_USERS = """
+CREATE TABLE IF NOT EXISTS users(
+    id BIGSERIAL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('analyst', 'admin'))
+);
+"""
 
 def init_schema(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
         cur.execute(CREATE_TABLE_ENERGY)
         cur.execute(CREATE_AUDIT_TABLE)
         cur.execute(CREATE_INDEX_SQL)
+        cur.execute(CREATE_TABLE_USERS)

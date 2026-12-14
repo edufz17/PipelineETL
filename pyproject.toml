@@ -8,9 +8,12 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi[standard]>=0.166.0",
     "pandas>=3.1.1",
     "pandas-stubs~=3.1.1",
     "psycopg[binary]>=3.3.9",
+    "pwdlib[argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "python-dotenv>=1.0",
     "requests>=2.34.2",
 ]
@@ -21,4 +24,4 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
-module-name = ["energy_etl", "database"]
+module-name = ["energy_etl", "database", "api"]
