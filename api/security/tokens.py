@@ -21,3 +21,21 @@ def create_access_token(username: str, role: str) -> str:
     }
 
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def decode_access_token(token: str) -> dict | None:
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+            options={"require": ["sub", "role", "exp"]},
+        )
+
+        if not payload["sub"] or payload["role"] not in ("admin", "analyst"):
+            return None
+
+        return payload
+
+    except jwt.InvalidTokenError:
+        return None
