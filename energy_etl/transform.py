@@ -1,3 +1,4 @@
+import logging
 from typing import Any
 
 import pandas as pd
@@ -5,11 +6,14 @@ import pandas as pd
 from energy_etl.config import PRICE_UNIT
 from energy_etl.params import QueryParams
 
+logger = logging.getLogger(__name__)
+
 
 def transform_data(
         raw_json: dict[str, Any],
         params: QueryParams,
 ) -> pd.DataFrame:
+    """Transform raw REE JSON payload into a normalized UTC pandas DataFrame."""
     records = []
 
     included_data = raw_json.get("included", [])
@@ -29,11 +33,9 @@ def transform_data(
                     "geo_limit": params.geo_limit,
                 }
             )
-
     df = pd.DataFrame(records)
-
     if df.empty:
-        print("Dataframe was empty. Couldn't transform any data...")
+        logger.warning("DataFrame is empty. No records to transform.")
         return df
 
     df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce", utc=True)
